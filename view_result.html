@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Branch | View Result</title>
+    <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.jpg" alt="TCEK Logo">
+                TCEK EXAM BRANCH
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="notifications.html">Notifications</a></li>
+                <li><a href="timetables.html">Timetables</a></li>
+                <li><a href="results.html">Results</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="container">
+            <div class="result-display-container"
+                style="background: white; padding: 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); max-width: 210mm; margin: 0 auto; min-height: 297mm;">
+
+                <div class="memo-container">
+                    <!-- Header -->
+                    <div class="memo-header" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
+                        <img src="images/trinity_full_logo.png" alt="Trinity Exam Branch Header"
+                            style="width: 100%; height: auto; display: block;">
+                    </div>
+
+                    <!-- Title -->
+                    <div class="memo-title">
+                        <h3>Statement of Marks</h3>
+                        <p>Bachelor of Technology (B.Tech)</p>
+                        <p style="font-weight: normal; color: #666;">IV Semester Examination - NOVEMBER 2025</p>
+                    </div>
+
+                    <!-- Student Details -->
+                    <div class="student-details">
+                        <div class="student-row">
+                            <span class="student-label">Student Name:</span>
+                            <span class="student-value" id="studentName" style="text-transform: uppercase;">CHARAN
+                                KUMAR</span>
+                        </div>
+                        <div class="student-row">
+                            <span class="student-label">Hall Ticket No.:</span>
+                            <span class="student-value" id="studentHtNo">21R21A0501</span>
+                        </div>
+                        <div class="student-row">
+                            <span class="student-label">Register No.:</span>
+                            <span class="student-value" id="studentRegNo">TCET/2021/0501</span>
+                        </div>
+                        <div class="student-row">
+                            <span class="student-label">Branch:</span>
+                            <span class="student-value" id="studentBranch">B.Tech – Computer Science and
+                                Engineering</span>
+                        </div>
+                        <div class="student-row">
+                            <span class="student-label">Regulation:</span>
+                            <span class="student-value" id="studentRegulation">R21</span>
+                        </div>
+                    </div>
+
+                    <!-- Marks Table -->
+                    <table class="memo-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">Sl.No</th>
+                                <th style="width: 100px;">Subject Code</th>
+                                <th>Subject Name</th>
+                                <th style="width: 60px;">Credits</th>
+                                <th style="width: 60px;">Grade</th>
+                                <th style="width: 60px;">Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marksTableBody">
+                            <!-- Rows will be populated by JS -->
+                        </tbody>
+                    </table>
+
+                    <!-- Summary -->
+                    <div class="performance-summary">
+                        <div class="performance-item">Total Subjects Registered : <span id="totalSubjects">7</span>
+                        </div>
+                        <div class="performance-item">Total Credits Earned : <span id="totalCredits">20</span></div>
+                        <div class="performance-item">SGPA : <span id="sgpa">7.85</span></div>
+                        <div class="performance-item">Result : <span id="finalResult" style="color: green;">PASS</span>
+                        </div>
+                    </div>
+
+                    <!-- Footer Info (Grading & Signatures) -->
+                    <div class="memo-footer-info">
+                        <div class="grading-info">
+                            <div class="grading-scale">
+                                <h4>GRADE SCALE</h4>
+                                <div class="grading-row"><span>O</span><span>10</span></div>
+                                <div class="grading-row"><span>A+</span><span>9</span></div>
+                                <div class="grading-row"><span>A</span><span>8</span></div>
+                                <div class="grading-row"><span>B+</span><span>7</span></div>
+                                <div class="grading-row"><span>B</span><span>6</span></div>
+                                <div class="grading-row"><span>C</span><span>5</span></div>
+                                <div class="grading-row"><span>F</span><span>0</span></div>
+                            </div>
+                            <div class="notes-section">
+                                <p><strong>NOTES:</strong></p>
+                                <p>• P / PASS – Passed</p>
+                                <p>• F / FAIL – Failed</p>
+                                <p>• AB – Absent</p>
+                                <p>• MP – Malpractice</p>
+                                <p>• SGPA is calculated as per credit-weighted formula.</p>
+                            </div>
+                        </div>
+
+                        <div class="certification">
+                            <p>Date of Issue: 20-12-2025</p>
+                            <div class="signature-box">
+                                Controller of Examinations
+                                <br><span style="font-size: 10px; font-weight: normal;">(COLLEGE SEAL)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div style="text-align: center; padding: 20px; background: #f0f0f0; border-top: 1px solid #ddd;">
+                    <a href="javascript:window.print()" class="btn btn-primary">Print Memo</a>
+                    <a href="check_result.html" class="btn btn-secondary" style="margin-left: 10px;">Back to Search</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Exam Branch</h3>
+                <p>We are committed to maintaining the highest standards of integrity and efficiency in the examination
+                    system.</p>
+                <img src="images/college_logo_banner.png" alt="Trinity College Logo Banner"
+                    style="width: 100%; margin-top: 15px; border-radius: 5px;">
+                <img src="images/branding_banner.png" alt="Trinity Banner"
+                    style="width: 100%; margin-top: 15px; border-radius: 5px;">
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>Email: exambranch@college.edu</li>
+                    <li>Location: Trinity College Of Engineering And Technology</li>
+                    <li>
+                        <div class="footer-map">
+                            <iframe
+                                src="https://maps.google.com/maps?q=Trinity+College+Of+Engineering+And+Technology+Peddapalli&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                                width="100%" height="150" frameborder="0"
+                                style="border:0; border-radius: 10px; margin-top: 10px;" allowfullscreen></iframe>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> Exam Branch. All rights reserved.</p>
+            <p style="font-size: 0.97em; opacity: 0.82; margin-top: 6px; text-align: center;">
+                <span style="display:block; font-weight:600; color:#44f091; margin-bottom:2px;">
+                    Created by AIML Department
+                </span>
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

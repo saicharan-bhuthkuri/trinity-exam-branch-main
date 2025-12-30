@@ -1,0 +1,29 @@
+TRINITY COLLEGE OF ENGINEERING AND TECHNOLOGY
+(Autonomous Institution)
+PEDDAPALLI
+
+PROVISIONAL MEMORANDUM OF MARKS
+
+Hall Ticket No: [DEMO USER]
+Course: B.Tech
+Semester: IV Year I Semester
+Month & Year: DEC 2025
+
+----------------------------------------------------
+Subject Code | Subject Name           | Grade | Status
+----------------------------------------------------
+CS4101       | Machine Learning       | A     | PASS
+CS4102       | Cloud Computing        | B+    | PASS
+CS4103       | Big Data Analytics     | A+    | PASS
+CS4104       | Profession Elective-IV | A     | PASS
+CS4105       | Open Elective-II       | O     | PASS
+CS4106       | Project Stage-I        | O     | PASS
+----------------------------------------------------
+
+Result: PASSED
+SGPA: 8.5
+
+Controller of Examinations
+Date: 27-12-2025
+
+(This is a computer generated document.)
