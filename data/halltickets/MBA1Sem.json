@@ -1,0 +1,24 @@
+{
+    "25E11E0001": {
+        "dob": "2002-02-28",
+        "name": "Emily White",
+        "father_name": "Richard White",
+        "photo": "data/halltickets/images/21X41A0501.jpg",
+        "course": "MBA",
+        "branch": "MASTER OF BUSINESS ADMINISTRATION",
+        "subjects": [
+            {
+                "code": "MB101",
+                "name": "Management Principles"
+            },
+            {
+                "code": "MB102",
+                "name": "Business Economics"
+            },
+            {
+                "code": "MB103",
+                "name": "Accounting for Managers"
+            }
+        ]
+    }
+}

@@ -46,6 +46,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentPath === 'view_result.html') {
         initViewResultPage();
     }
+
+    // Logic for Hall Ticket Page
+    if (currentPath === 'halltickets.html') {
+        initHallTicketPage();
+    }
+
+    // Logic for View Hall Ticket Page
+    if (currentPath === 'view_hallticket.html') {
+        initViewHallTicketPage();
+    }
 });
 
 function initSearchPage() {
@@ -124,11 +134,18 @@ function initSearchPage() {
 
             console.log("Attempting Search:", { htNo, dob, enteredCaptcha, currentCaptcha });
 
+            const examSeries = document.getElementById('examSeries').value;
+
             if (enteredCaptcha.toLowerCase() !== currentCaptcha.toLowerCase()) {
                 console.warn("Captcha Mismatch");
                 captchaError.style.display = 'block';
                 captchaError.textContent = "Incorrect security code. Please try again.";
                 generateCaptcha();
+                return;
+            }
+
+            if (!examSeries) {
+                alert("Please select an Examination Series.");
                 return;
             }
 
@@ -139,7 +156,7 @@ function initSearchPage() {
                 submitBtn.textContent = "Searching...";
                 submitBtn.disabled = true;
 
-                fetch('data/results.json')
+                fetch(`data/results/${examSeries}.json`)
                     .then(response => {
                         if (!response.ok) throw new Error("Network response was not ok");
                         return response.json();
@@ -498,4 +515,130 @@ function getBase64ImageFromUrl(url) {
             resolve(null);
         };
     });
+}
+
+function initHallTicketPage() {
+    const htForm = document.getElementById('hallTicketForm');
+
+    // Flatpickr initialization
+    flatpickr("#dob", {
+        dateFormat: "Y-m-d",
+        altInput: true,
+        altFormat: "d-m-Y",
+        allowInput: true,
+        disableMobile: "true"
+    });
+
+    if (htForm) {
+        htForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const examSeries = document.getElementById('examSeries').value;
+            const htNo = document.getElementById('hallTicket').value.trim();
+            const dob = document.getElementById('dob').value;
+
+            if (!examSeries || !htNo || !dob) {
+                alert("Please fill all details.");
+                return;
+            }
+
+            const submitBtn = htForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = "Processing...";
+            submitBtn.disabled = true;
+
+            // Fetch student data dynamically based on selected exam series
+            fetch(`data/halltickets/${examSeries}.json`)
+                .then(response => response.json())
+                .then(studentDatabase => {
+                    const student = studentDatabase[htNo];
+
+                    if (student && student.dob === dob) {
+                        // Success
+                        localStorage.setItem('studentHallTicket', JSON.stringify({
+                            student: student,
+                            htNo: htNo,
+                            examSeries: examSeries
+                        }));
+                        window.location.href = 'view_hallticket.html';
+                    } else {
+                        // Failure
+                        alert("Invalid Hall Ticket Number or Date of Birth. Please check your details.");
+                    }
+                })
+                .catch(err => {
+                    console.error("Error", err);
+                    alert("System error. Please try again later.");
+                })
+                .finally(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                });
+        });
+    }
+}
+
+function initViewHallTicketPage() {
+    const savedData = localStorage.getItem('studentHallTicket');
+    if (!savedData) {
+        window.location.href = 'halltickets.html';
+        return;
+    }
+
+    const { student, htNo, examSeries } = JSON.parse(savedData);
+
+    // Populate Student Details
+    if (document.getElementById('htNum')) document.getElementById('htNum').textContent = htNo;
+    if (document.getElementById('stName')) document.getElementById('stName').textContent = student.name;
+    if (document.getElementById('stBranch')) document.getElementById('stBranch').textContent = student.branch;
+
+    // Father Name
+    if (document.getElementById('ftName')) {
+        document.getElementById('ftName').textContent = student.father_name || "Review in College Records";
+    }
+
+    // Photo
+    if (document.getElementById('studentPhotoContainer')) {
+        const photoUrl = student.photo || "images/logo.jpg";
+        document.getElementById('studentPhotoContainer').innerHTML = `<img src="${photoUrl}" alt="Student Photo" style="width:100%; height:100%; object-fit:cover;">`;
+    }
+
+    // Set Exam Series Name
+    const examSeriesMap = {
+        "BTech4-2Reg": "B.Tech IV Year II Sem Regular Examinations DEC-2025",
+        "BTech3-2Sup": "B.Tech III Year II Sem Supplementary Examinations DEC-2025",
+        "MBA1Sem": "MBA I Semester Regular/Supplementary Examinations DEC-2025"
+    };
+    if (document.getElementById('examSeriesName')) {
+        document.getElementById('examSeriesName').textContent = examSeriesMap[examSeries] || examSeries;
+    }
+
+    // Generate Timetable based on Subjects
+    // We will just mock dates starting from next week for each subject
+    const tableBody = document.getElementById('timetableBody');
+    if (tableBody && student.subjects) {
+        tableBody.innerHTML = '';
+
+        let startDate = new Date();
+        startDate.setDate(startDate.getDate() + 7); // Start 7 days from now
+
+        student.subjects.forEach((sub, index) => {
+            // Skip next Sunday
+            if (startDate.getDay() === 0) startDate.setDate(startDate.getDate() + 1);
+
+            const row = document.createElement('tr');
+            const examDate = startDate.toISOString().split('T')[0];
+            const examTime = "10:00 AM to 01:00 PM";
+
+            row.innerHTML = `
+                <td>${examDate}</td>
+                <td>${examTime}</td>
+                <td>${sub.code}</td>
+                <td>${sub.name}</td>
+            `;
+            tableBody.appendChild(row);
+
+            // Next exam after 2 days
+            startDate.setDate(startDate.getDate() + 2);
+        });
+    }
 }

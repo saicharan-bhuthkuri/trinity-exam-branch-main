@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Branch | Alumni</title>
+    <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .alumni-hero {
+            background: linear-gradient(135deg, rgba(0, 184, 148, 0.08) 0%, rgba(0, 184, 148, 0.02) 100%);
+            padding: 80px 20px 60px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .alumni-hero h1 {
+            font-size: 3rem;
+            color: #2d3436;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .alumni-hero h1 span {
+            color: #00b894;
+        }
+
+        .alumni-hero p {
+            font-size: 1.1rem;
+            color: #636e72;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .action-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #00b894, #00d2a0);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .action-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 184, 148, 0.15);
+        }
+
+        .action-card:hover::before {
+            opacity: 1;
+        }
+
+        .action-icon {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            display: inline-block;
+            background: rgba(0, 184, 148, 0.1);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            color: #00b894;
+        }
+
+        .action-title {
+            font-size: 1.8rem;
+            color: #2d3436;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .action-desc {
+            color: #636e72;
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /* Mock List for Downloads */
+        .download-list {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .download-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s;
+        }
+
+        .download-item:hover {
+            background: #fcfcfc;
+        }
+
+        .download-item:last-child {
+            border-bottom: none;
+        }
+
+        .file-name {
+            font-weight: 500;
+            color: #2d3436;
+        }
+
+        .file-size {
+            font-size: 0.85rem;
+            color: #b2bec3;
+            margin-left: 10px;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.jpg" alt="TCEK Logo">
+                TCEK EXAM BRANCH
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="rules.html">Rules</a></li>
+                <li><a href="alumni.html" class="active">Alumni</a></li>
+                <li><a href="notifications.html">Notifications</a></li>
+                <li><a href="timetables.html">Timetables</a></li>
+                <li><a href="halltickets.html">Hall Ticket</a></li>
+                <li><a href="results.html">Results</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="alumni-hero">
+            <div class="container">
+                <h1>Alumni <span>Network</span></h1>
+                <p>Connect with your batchmates, access documents, and stay vital to the Trinity legacy.</p>
+            </div>
+        </div>
+
+        <section class="container">
+            <div class="actions-grid">
+
+
+
+                <!-- Download Section -->
+                <div class="action-card">
+
+                    <p class="action-desc">Access important forms, souvenir copies, and network registration documents.
+                    </p>
+
+                    <div class="download-list">
+                        <div class="download-item">
+                            <div>
+                                <span class="file-name">📅 R22 1-1</span>
+                                <span class="file-size">(TXT, 1KB)</span>
+                            </div>
+                            <a href="downloads/Alumni_Registration_Form.txt" download
+                                class="btn btn-secondary btn-sm">Download</a>
+                        </div>
+                        <div class="download-item">
+                            <div>
+                                <span class="file-name">📰 2024 Souvenir</span>
+                                <span class="file-size">(TXT, 1KB)</span>
+                            </div>
+                            <a href="downloads/Trinity_Souvenir_2024.txt" download
+                                class="btn btn-secondary btn-sm">Download</a>
+                        </div>
+                        <div class="download-item">
+                            <div>
+                                <span class="file-name">📅 Event Calendar</span>
+                                <span class="file-size">(TXT, 1KB)</span>
+                            </div>
+                            <a href="downloads/Alumni_Event_Calendar_2025.txt" download
+                                class="btn btn-secondary btn-sm">Download</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Exam Branch</h3>
+                <p>We are committed to maintaining the highest standards of integrity and efficiency in the examination
+                    system.</p>
+                <img src="images/college_logo_banner.png" alt="Trinity College Logo Banner"
+                    style="width: 100%; margin-top: 15px; border-radius: 5px;">
+                <img src="images/branding_banner.png" alt="Trinity Banner"
+                    style="width: 100%; margin-top: 15px; border-radius: 5px;">
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="timetables.html">Timetables</a></li>
+                    <li><a href="results.html">Check Results</a></li>
+                    <li><a href="rules.html">Rules</a></li>
+                    <li><a href="alumni.html">Alumni</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>Email: exambranch@college.edu</li>
+                    <li>Phone: +91 123 456 7890</li>
+                    <li>Location: Trinity College Of Engineering And Technology</li>
+                    <li>
+                        <div class="footer-map">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d60496.9805815677!2d79.367374!3d18.616313!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcd2cb4da64275b%3A0x8feb86f26d6d0771!2sTrinity%20College%20Of%20Engineering%20And%20Technology!5e0!3m2!1sen!2sus!4v1766890480055!5m2!1sen!2sus"
+                                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> Exam Branch. All rights reserved.</p>
+            <p style="font-size: 0.97em; opacity: 0.82; margin-top: 6px; text-align: center;">
+                <span style="display:block; font-weight:600; color:#44f091; margin-bottom:2px;">
+                    Created by AIML Department
+                </span>
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+{
+    "22X41A0501": {
+        "dob": "2004-06-10",
+        "name": "Robert Brown",
+        "course": "B.Tech",
+        "branch": "COMPUTER SCIENCE AND ENGINEERING",
+        "semester": "III Year I Semester",
+        "month_year": "DEC 2025",
+        "gpa": "6.5",
+        "status": "PASSED",
+        "backlogs": 1,
+        "subjects": [
+            {
+                "code": "CS3101",
+                "name": "Database Management Systems",
+                "grade": "B",
+                "credits": 3,
+                "status": "PASS"
+            },
+            {
+                "code": "CS3102",
+                "name": "Operating Systems",
+                "grade": "F",
+                "credits": 0,
+                "status": "FAIL"
+            },
+            {
+                "code": "CS3103",
+                "name": "Computer Networks",
+                "grade": "C",
+                "credits": 3,
+                "status": "PASS"
+            }
+        ]
+    }
+}

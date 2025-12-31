@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=850, user-scalable=yes">
+    <title>Exam Branch | View Hall Ticket</title>
+    <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- html2pdf for printing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        .hallticket-card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 0 auto 40px;
+            border: 2px solid #2c3e50;
+        }
+
+        .ht-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .ht-logo {
+            width: 80px;
+            height: auto;
+        }
+
+        .ht-title {
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .ht-title h2 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            text-transform: uppercase;
+        }
+
+        .hallticket-card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 800px;
+            /* Fixed width for A4-like feel */
+            min-width: 800px;
+            margin: 0 auto;
+            border: 2px solid #2c3e50;
+        }
+
+        .ht-title h3 {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .ht-student-info {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Mobile styles removed to enforce desktop layout */
+
+        .student-photo {
+            width: 120px;
+            height: 140px;
+            border: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f9f9f9;
+        }
+
+        .student-photo img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .info-grid {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 10px;
+            align-content: start;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .info-value {
+            color: #2d3436;
+        }
+
+        .exam-center-box {
+            border: 1px solid #2c3e50;
+            padding: 15px;
+            margin-bottom: 30px;
+            background: #fdfdfd;
+        }
+
+        .exam-center-box h4 {
+            margin-bottom: 10px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 5px;
+        }
+
+        .timetable-section h3 {
+            margin-bottom: 15px;
+            border-bottom: 2px solid #00b894;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .print-actions {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            .hallticket-card,
+            .hallticket-card * {
+                visibility: visible;
+            }
+
+            .hallticket-card {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none;
+                box-shadow: none;
+            }
+
+            .print-actions,
+            nav,
+            footer,
+            .section-header {
+                display: none;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .info-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .info-label {
+                margin-top: 10px;
+                color: #555;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            .ht-student-info {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.jpg" alt="TCEK Logo">
+                TCEK EXAM BRANCH
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="rules.html">Rules</a></li>
+                <li><a href="alumni.html">Alumni</a></li>
+                <li><a href="notifications.html">Notifications</a></li>
+                <li><a href="timetables.html">Timetables</a></li>
+                <li><a href="halltickets.html" class="active">Hall Ticket</a></li>
+                <li><a href="results.html">Results</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="container">
+            <div class="section-header no-print">
+                <h2>Hall Ticket</h2>
+                <p>Please verify your details and exam schedule carefully.</p>
+            </div>
+
+            <div class="hallticket-card" id="hallTicketContent">
+                <div class="ht-header">
+                    <img src="images/logo.jpg" alt="Logo" class="ht-logo">
+                    <div class="ht-title">
+                        <h2>Trinity College of Engineering and Technology</h2>
+                        <h3>(Affiliated to JNTUH, Hyderabad)</h3>
+                        <h3 style="margin-top: 10px; font-weight: bold;">HALL TICKET - <span id="examSeriesName">DEC
+                                2025</span></h3>
+                    </div>
+                    <img src="images/logo.jpg" alt="Logo" class="ht-logo" style="opacity: 0;"> <!-- Spacer -->
+                </div>
+
+                <div class="ht-student-info">
+                    <div class="student-photo" id="studentPhotoContainer">
+                        <!-- Placeholder for photo -->
+                        <span>Photo</span>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-label">Hall Ticket No:</div>
+                        <div class="info-value" id="htNum"></div>
+
+                        <div class="info-label">Candidate Name:</div>
+                        <div class="info-value" id="stName"></div>
+
+                        <div class="info-label">Father's Name:</div>
+                        <div class="info-value" id="ftName">Review in College Records</div>
+
+                        <div class="info-label">Gender:</div>
+                        <div class="info-value">Male / Female</div>
+
+                        <div class="info-label">Branch:</div>
+                        <div class="info-value" id="stBranch"></div>
+                    </div>
+                </div>
+
+                <div class="exam-center-box">
+                    <h4>Examination Center</h4>
+                    <p><strong>Code: 8X</strong> - TRINITY COLLEGE OF ENGINEERING AND TECHNOLOGY</p>
+                    <p>PEDDAPALLI, DIST. PEDDAPALLI - 505172</p>
+                </div>
+
+                <div class="timetable-section">
+                    <h3>Examination Timetable</h3>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Subject Code</th>
+                                    <th>Subject Name</th>
+                                </tr>
+                            </thead>
+                            <tbody id="timetableBody">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h4>Instructions to Candidates:</h4>
+                    <ul style="font-size: 0.9em; line-height: 1.5; padding-left: 20px;">
+                        <li>Hall ticket should be produced for verification in the examination hall.</li>
+                        <li>Candidates must report to the exam center 15 minutes before the commencement of the
+                            exam.
+                        </li>
+                        <li>Electronic gadgets, programmable calculators, and mobile phones are strictly prohibited.
+                        </li>
+                        <li>Candidates are requested to verify their subjects and dates. If any discrepancy found,
+                            please contact the Exam Branch immediately.</li>
+                    </ul>
+                </div>
+
+                <div style="margin-top: 40px; display: flex; justify-content: space-between; align-items: flex-end;">
+                    <div style="text-align: center;">
+                        <p style="margin-bottom: 40px;"></p>
+                        <p><strong>Signature of the Candidate</strong></p>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="images/controller_sig.png" alt="Controller Signature"
+                            style="height: 50px; opacity: 0.5;">
+                        <p><strong>Controller of Examinations</strong></p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="print-actions no-print">
+                <button onclick="window.print()" class="btn btn-primary">Print Hall Ticket</button>
+                <button onclick="downloadPDF()" class="btn btn-secondary">Download PDF</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        function downloadPDF() {
+            const element = document.getElementById('hallTicketContent');
+            const opt = {
+                margin: 5,
+                filename: 'HallTicket.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+
+</html>

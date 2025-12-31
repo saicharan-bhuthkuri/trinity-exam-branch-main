@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Branch | Rules & Regulations</title>
+    <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Pro Styling for Rules Page */
+        .rules-hero {
+            background: linear-gradient(135deg, rgba(0, 184, 148, 0.08) 0%, rgba(0, 184, 148, 0.02) 100%);
+            padding: 80px 20px 60px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .rules-hero h1 {
+            font-size: 3rem;
+            color: #2d3436;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .rules-hero h1 span {
+            color: #00b894;
+        }
+
+        .rules-hero p {
+            font-size: 1.1rem;
+            color: #636e72;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding-bottom: 60px;
+        }
+
+        .rule-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .rule-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #00b894, #00d2a0);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 184, 148, 0.15);
+        }
+
+        .rule-card:hover::before {
+            opacity: 1;
+        }
+
+        .rule-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: rgba(0, 184, 148, 0.1);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            line-height: 1;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .rule-card:hover .rule-number {
+            color: rgba(0, 184, 148, 0.2);
+            transform: scale(1.1);
+        }
+
+        .rule-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .rule-card h3 {
+            font-size: 1.4rem;
+            color: #2d3436;
+            margin-bottom: 20px;
+            font-weight: 600;
+            padding-right: 40px;
+            /* Space for large number */
+        }
+
+        .rule-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .rule-card li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 12px;
+            color: #636e72;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .rule-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 1px;
+            color: #00b894;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Special Card for Malpractice */
+        .rule-card.danger {
+            border-top: 4px solid #ff7675;
+        }
+
+        .rule-card.danger::before {
+            background: linear-gradient(90deg, #ff7675, #d63031);
+        }
+
+        .rule-card.danger .rule-number {
+            color: rgba(214, 48, 49, 0.1);
+        }
+
+        .rule-card.danger li::before {
+            content: "!";
+            color: #fab1a0;
+        }
+
+        .rule-card.danger:hover {
+            box-shadow: 0 20px 40px rgba(214, 48, 49, 0.15);
+        }
+
+        @media (max-width: 768px) {
+            .rules-hero {
+                padding: 60px 20px 40px;
+            }
+
+            .rules-hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.jpg" alt="TCEK Logo">
+                TCEK EXAM BRANCH
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="rules.html" class="active">Rules</a></li>
+                <li><a href="alumni.html">Alumni</a></li>
+                <li><a href="notifications.html">Notifications</a></li>
+                <li><a href="timetables.html">Timetables</a></li>
+                <li><a href="halltickets.html">Hall Ticket</a></li>
+                <li><a href="results.html">Results</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <main>
+        <div class="rules-hero">
+            <div class="container">
+                <h1>Examination <span>Guidelines</span></h1>
+                <p>Strict adherence to these rules ensures a fair and smooth examination process for everyone.</p>
+            </div>
+        </div>
+
+        <section class="container">
+            <div class="rules-grid">
+
+                <div class="rule-card">
+                    <div class="rule-number">01</div>
+                    <div class="rule-content">
+                        <h3>Eligibility & Attendance</h3>
+                        <ul>
+                            <li>Minimum <strong>75% attendance</strong> is mandatory.</li>
+                            <li>Shortage leads to hall ticket denial.</li>
+                            <li>Medical excuses valid only with prior approval.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-number">02</div>
+                    <div class="rule-content">
+                        <h3>Hall Ticket</h3>
+                        <ul>
+                            <li><strong>Mandatory entry pass.</strong> No ticket = No exam.</li>
+                            <li>Must be signed and stamped if required.</li>
+                            <li>Digital copies are not accepted.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-number">03</div>
+                    <div class="rule-content">
+                        <h3>Reporting Time</h3>
+                        <ul>
+                            <li>Reach the center <strong>30–60 minutes early</strong>.</li>
+                            <li>Late entry is strictly prohibited.</li>
+                            <li>Plan your travel to avoid delays.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-number">04</div>
+                    <div class="rule-content">
+                        <h3>Seating & Roll No.</h3>
+                        <ul>
+                            <li>Occupy only your assigned seat.</li>
+                            <li>Fill roll number and codes carefully.</li>
+                            <li>A single bubble error can invalidate results.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-number">05</div>
+                    <div class="rule-content">
+                        <h3>Permitted Materials</h3>
+                        <ul>
+                            <li>Bring only allowed stationery (Pens, Pencils).</li>
+                            <li><strong>No calculators</strong> unless specified.</li>
+                            <li>Bags must be kept outside the hall.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card danger">
+                    <div class="rule-number">06</div>
+                    <div class="rule-content">
+                        <h3 style="color: #d63031;">Electronic Devices</h3>
+                        <ul style="color: #636e72;">
+                            <li><strong>Strictly Prohibited:</strong> Mobiles, Smartwatches.</li>
+                            <li>Possession = Malpractice (even if off).</li>
+                            <li>Penalties include semester cancellation.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card danger">
+                    <div class="rule-number">07</div>
+                    <div class="rule-content">
+                        <h3 style="color: #d63031;">Unfair Means</h3>
+                        <ul style="color: #636e72;">
+                            <li>Copying or helping others is serious.</li>
+                            <li>No writing on body, desk, or hall ticket.</li>
+                            <li>Impersonation is a criminal offense.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-number">08</div>
+                    <div class="rule-content">
+                        <h3>During Exam</h3>
+                        <ul>
+                            <li>Maintain absolute silence.</li>
+                            <li>Raise hand for invigilator assistance.</li>
+                            <li>Do not leave seat without permission.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-number">09</div>
+                    <div class="rule-content">
+                        <h3>Answer Writing</h3>
+                        <ul>
+                            <li>Use only Blue or Black ballpoint pen.</li>
+                            <li>Legible handwriting is crucial.</li>
+                            <li>No identifying marks or religious symbols.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-number">10</div>
+                    <div class="rule-content">
+                        <h3>Leaving the Hall</h3>
+                        <ul>
+                            <li>No exit in the first 30 minutes.</li>
+                            <li>Re-entry is never permitted.</li>
+                            <li>Once submitted, you must leave the area.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-number">11</div>
+                    <div class="rule-content">
+                        <h3>Submission</h3>
+                        <ul>
+                            <li>Stop writing immediately at the bell.</li>
+                            <li>Tie supplementary sheets securely.</li>
+                            <li>Verify signatures before handing over.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-number">12</div>
+                    <div class="rule-content">
+                        <h3>Disciplinary</h3>
+                        <ul>
+                            <li>Invigilator's decision is final.</li>
+                            <li>Arguments will lead to reports.</li>
+                            <li>Maintain decorum at all times.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Exam Branch</h3>
+                <p>We are committed to maintaining the highest standards of integrity and efficiency in the examination
+                    system.</p>
+                <img src="images/college_logo_banner.png" alt="Trinity College Logo Banner"
+                    style="width: 100%; margin-top: 15px; border-radius: 5px;">
+                <img src="images/branding_banner.png" alt="Trinity Banner"
+                    style="width: 100%; margin-top: 15px; border-radius: 5px;">
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="notifications.html">Notifications</a></li>
+                    <li><a href="timetables.html">Timetables</a></li>
+                    <li><a href="results.html">Check Results</a></li>
+                    <li><a href="rules.html">Rules</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>Email: exambranch@college.edu</li>
+                    <li>Phone: +91 123 456 7890</li>
+                    <li>Location: Trinity College Of Engineering And Technology</li>
+                    <li>
+                        <div class="footer-map">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d60496.9805815677!2d79.367374!3d18.616313!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcd2cb4da64275b%3A0x8feb86f26d6d0771!2sTrinity%20College%20Of%20Engineering%20And%20Technology!5e0!3m2!1sen!2sus!4v1766890480055!5m2!1sen!2sus"
+                                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> Exam Branch. All rights reserved.</p>
+            <p style="font-size: 0.97em; opacity: 0.82; margin-top: 6px; text-align: center;">
+                <span style="display:block; font-weight:600; color:#44f091; margin-bottom:2px;">
+                    Created by AIML Department
+                </span>
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
