@@ -14,6 +14,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function initHallTicketPage() {
     const htForm = document.getElementById('hallTicketForm');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalCloseIcon = document.getElementById('modalCloseIcon');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMessage = document.getElementById('modalMessage');
+    const modalIcon = document.getElementById('modalIcon');
 
     // Flatpickr initialization
     if (document.getElementById('dob')) {
@@ -26,6 +32,26 @@ function initHallTicketPage() {
         });
     }
 
+    // Modal Helper
+    function showModal(title, message, icon = '⚠️') {
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalMessage) modalMessage.innerHTML = message;
+        if (modalIcon) modalIcon.textContent = icon;
+        if (modalOverlay) modalOverlay.classList.add('active');
+    }
+
+    function closeModal() {
+        if (modalOverlay) modalOverlay.classList.remove('active');
+    }
+
+    if (modalCloseIcon) modalCloseIcon.addEventListener('click', closeModal);
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+    if (modalOverlay) {
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+    }
+
     if (htForm) {
         htForm.addEventListener('submit', (e) => {
             e.preventDefault();
@@ -34,7 +60,7 @@ function initHallTicketPage() {
             const dob = document.getElementById('dob').value;
 
             if (!examSeries || !htNo || !dob) {
-                alert("Please fill all details.");
+                showModal("Missing Details", "Please fill all details to proceed.", "📝");
                 return;
             }
 
@@ -45,7 +71,10 @@ function initHallTicketPage() {
 
             // Fetch student data dynamically based on selected exam series
             fetch(`data/halltickets/${examSeries}.json`)
-                .then(response => response.json())
+                .then(response => {
+                    if (!response.ok) throw new Error("Network response was not ok");
+                    return response.json();
+                })
                 .then(studentDatabase => {
                     const student = studentDatabase[htNo];
 
@@ -59,12 +88,17 @@ function initHallTicketPage() {
                         window.location.href = 'view_hallticket.html';
                     } else {
                         // Failure
-                        alert("Invalid Hall Ticket Number or Date of Birth. Please check your details.");
+                        showModal("No Record Found", `
+                            <div style="text-align: center;">
+                                <p>Invalid Hall Ticket Number or Date of Birth.</p>
+                                <p style="font-size: 0.9em; color: #666;">Please check: <strong>${htNo}</strong></p>
+                            </div>
+                        `, "❌");
                     }
                 })
                 .catch(err => {
                     console.error("Error", err);
-                    alert("System error. Please try again later.");
+                    showModal("System Error", "Unable to fetch data. Please try again later.", "⚠️");
                 })
                 .finally(() => {
                     submitBtn.textContent = originalText;
