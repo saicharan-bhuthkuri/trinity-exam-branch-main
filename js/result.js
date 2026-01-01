@@ -38,6 +38,20 @@ function initSearchPage() {
         });
     }
 
+    // Auto-select exam series from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const examParam = urlParams.get('exam');
+    if (examParam) {
+        const examSelect = document.getElementById('examSeries');
+        if (examSelect) {
+            // Check if valid option
+            const option = examSelect.querySelector(`option[value="${examParam}"]`);
+            if (option) {
+                examSelect.value = examParam;
+            }
+        }
+    }
+
     // Captcha Logic
     let currentCaptcha = "";
     function generateCaptcha() {
@@ -411,11 +425,29 @@ async function generateMemoPDF(student, htNo) {
 
     // 6. Signatures
     const sigY = yPos;
-    doc.setFontSize(10);
+    const sigImageY = sigY - 15; // Place image above text
+    const sigImageWidth = 30;
+    const sigImageHeight = 12;
 
+    doc.setFontSize(10);
     const sig1 = "Prepared By";
     const sig2 = "Verified By";
     const sig3 = "Controller of Examinations";
+
+    // Load and add signatures
+    try {
+        const principalSign = await getBase64ImageFromUrl('images/signatures/principal_sign.png');
+        if (principalSign) {
+            doc.addImage(principalSign, 'PNG', (pageWidth / 2) - (sigImageWidth / 2), sigImageY, sigImageWidth, sigImageHeight);
+        }
+
+        const controllerSign = await getBase64ImageFromUrl('images/signatures/controller_sign.png');
+        if (controllerSign) {
+            doc.addImage(controllerSign, 'PNG', (pageWidth - margin - 40) - (sigImageWidth / 2) + 15, sigImageY, sigImageWidth, sigImageHeight);
+        }
+    } catch (e) {
+        console.warn("Error adding signatures to PDF", e);
+    }
 
     doc.text(sig1, margin + 10, sigY);
     doc.text(sig2, pageWidth / 2, sigY, { align: 'center' });

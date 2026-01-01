@@ -135,9 +135,11 @@ function initViewHallTicketPage() {
 
     // Set Exam Series Name
     const examSeriesMap = {
-        "BTech4-2Reg": "B.Tech IV Year II Sem Regular Examinations DEC-2025",
-        "BTech3-2Sup": "B.Tech III Year II Sem Supplementary Examinations DEC-2025",
-        "MBA1Sem": "MBA I Semester Regular/Supplementary Examinations DEC-2025"
+        "BTech1-1_CSE": "B.Tech I Year I Semester (CSE) Regular Examinations DEC-2025",
+        "BTech1-1_EEE": "B.Tech I Year I Semester (EEE) Regular Examinations DEC-2025",
+        "BTech1-1_AIML": "B.Tech I Year I Semester (AIML) Regular Examinations DEC-2025",
+        "BTech1-1_ECE": "B.Tech I Year I Semester (ECE) Regular Examinations DEC-2025",
+        "BTech1-1_CSM": "B.Tech I Year I Semester (CSM) Regular Examinations DEC-2025"
     };
     if (document.getElementById('examSeriesName')) {
         document.getElementById('examSeriesName').textContent = examSeriesMap[examSeries] || examSeries;

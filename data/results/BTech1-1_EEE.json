@@ -1,0 +1,50 @@
+{
+    "21X41A0501": {
+        "dob": "2003-05-15",
+        "name": "Sample Student EEE",
+        "course": "B.Tech",
+        "branch": "ELECTRICAL AND ELECTRONICS ENGINEERING",
+        "semester": "I Year I Semester",
+        "month_year": "DEC 2025",
+        "gpa": "7.5",
+        "status": "PASSED",
+        "backlogs": 0,
+        "subjects": [
+            {
+                "code": "MA1101",
+                "name": "Linear Algebra",
+                "grade": "B+",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "PH1102",
+                "name": "Applied Physics",
+                "grade": "A",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "CS1103",
+                "name": "Programming for Problem Solving",
+                "grade": "A",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "ME1104",
+                "name": "Engineering Graphics",
+                "grade": "O",
+                "credits": 3,
+                "status": "PASS"
+            },
+            {
+                "code": "EN1105",
+                "name": "English",
+                "grade": "B",
+                "credits": 3,
+                "status": "PASS"
+            }
+        ]
+    }
+}

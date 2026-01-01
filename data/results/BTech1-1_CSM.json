@@ -1,0 +1,50 @@
+{
+    "21X41A0501": {
+        "dob": "2003-05-15",
+        "name": "Sample Student CSM",
+        "course": "B.Tech",
+        "branch": "COMPUTER SCIENCE AND ENGINEERING (AI&ML)",
+        "semester": "I Year I Semester",
+        "month_year": "DEC 2025",
+        "gpa": "9.0",
+        "status": "PASSED",
+        "backlogs": 0,
+        "subjects": [
+            {
+                "code": "MA1101",
+                "name": "Linear Algebra",
+                "grade": "O",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "CH1102",
+                "name": "Chemistry",
+                "grade": "A+",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "CS1103",
+                "name": "Programming for Problem Solving",
+                "grade": "O",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "ME1104",
+                "name": "Engineering Workshop",
+                "grade": "A",
+                "credits": 2,
+                "status": "PASS"
+            },
+            {
+                "code": "EN1105",
+                "name": "English",
+                "grade": "O",
+                "credits": 3,
+                "status": "PASS"
+            }
+        ]
+    }
+}

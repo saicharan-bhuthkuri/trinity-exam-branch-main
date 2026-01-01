@@ -1,0 +1,32 @@
+{
+    "21X41A0501": {
+        "dob": "2003-05-15",
+        "name": "Sample Student CSM",
+        "father_name": "Father Name",
+        "course": "B.Tech",
+        "branch": "COMPUTER SCIENCE AND ENGINEERING (AI&ML)",
+        "photo": "data/halltickets/images/21X41A0501.jpg",
+        "subjects": [
+            {
+                "code": "MA1101",
+                "name": "Linear Algebra"
+            },
+            {
+                "code": "CH1102",
+                "name": "Chemistry"
+            },
+            {
+                "code": "CS1103",
+                "name": "Programming for Problem Solving"
+            },
+            {
+                "code": "ME1104",
+                "name": "Engineering Workshop"
+            },
+            {
+                "code": "EN1105",
+                "name": "English"
+            }
+        ]
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "21X41A0501": {
+        "dob": "2003-05-15",
+        "name": "Sample Student ECE",
+        "father_name": "Father Name",
+        "course": "B.Tech",
+        "branch": "ELECTRONICS AND COMMUNICATION ENGINEERING",
+        "photo": "data/halltickets/images/21X41A0501.jpg",
+        "subjects": [
+            {
+                "code": "MA1101",
+                "name": "Linear Algebra"
+            },
+            {
+                "code": "AP1102",
+                "name": "Applied Physics"
+            },
+            {
+                "code": "CS1103",
+                "name": "Programming for Problem Solving"
+            },
+            {
+                "code": "ME1104",
+                "name": "Engineering Graphics"
+            },
+            {
+                "code": "EN1105",
+                "name": "English"
+            }
+        ]
+    }
+}

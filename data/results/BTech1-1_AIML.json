@@ -1,0 +1,50 @@
+{
+    "21X41A0501": {
+        "dob": "2003-05-15",
+        "name": "Sample Student AIML",
+        "course": "B.Tech",
+        "branch": "ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING",
+        "semester": "I Year I Semester",
+        "month_year": "DEC 2025",
+        "gpa": "8.8",
+        "status": "PASSED",
+        "backlogs": 0,
+        "subjects": [
+            {
+                "code": "MA1101",
+                "name": "Linear Algebra",
+                "grade": "O",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "AP1102",
+                "name": "Applied Physics",
+                "grade": "A+",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "CS1103",
+                "name": "Programming for Problem Solving",
+                "grade": "A",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "ME1105",
+                "name": "Engineering Workshop",
+                "grade": "O",
+                "credits": 2,
+                "status": "PASS"
+            },
+            {
+                "code": "EN1105",
+                "name": "English",
+                "grade": "A",
+                "credits": 3,
+                "status": "PASS"
+            }
+        ]
+    }
+}
