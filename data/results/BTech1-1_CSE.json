@@ -46,5 +46,101 @@
                 "status": "PASS"
             }
         ]
+    },
+    "21X41A0502": {
+        "dob": "2003-06-20",
+        "name": "Jane Smith",
+        "course": "B.Tech",
+        "branch": "COMPUTER SCIENCE AND ENGINEERING",
+        "semester": "I Year I Semester",
+        "month_year": "DEC 2025",
+        "gpa": "9.2",
+        "status": "PASSED",
+        "backlogs": 0,
+        "subjects": [
+            {
+                "code": "MA1101",
+                "name": "Linear Algebra",
+                "grade": "O",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "CH1102",
+                "name": "Chemistry",
+                "grade": "O",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "EE1103",
+                "name": "Basic Electrical Engineering",
+                "grade": "A+",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "ME1104",
+                "name": "Engineering Workshop",
+                "grade": "O",
+                "credits": 2,
+                "status": "PASS"
+            },
+            {
+                "code": "EN1105",
+                "name": "English",
+                "grade": "A+",
+                "credits": 3,
+                "status": "PASS"
+            }
+        ]
+    },
+    "21X41A0503": {
+        "dob": "2003-08-10",
+        "name": "Robert Brown",
+        "course": "B.Tech",
+        "branch": "COMPUTER SCIENCE AND ENGINEERING",
+        "semester": "I Year I Semester",
+        "month_year": "DEC 2025",
+        "gpa": "6.5",
+        "status": "PASSED",
+        "backlogs": 0,
+        "subjects": [
+            {
+                "code": "MA1101",
+                "name": "Linear Algebra",
+                "grade": "B",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "CH1102",
+                "name": "Chemistry",
+                "grade": "C",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "EE1103",
+                "name": "Basic Electrical Engineering",
+                "grade": "B+",
+                "credits": 4,
+                "status": "PASS"
+            },
+            {
+                "code": "ME1104",
+                "name": "Engineering Workshop",
+                "grade": "A",
+                "credits": 2,
+                "status": "PASS"
+            },
+            {
+                "code": "EN1105",
+                "name": "English",
+                "grade": "B",
+                "credits": 3,
+                "status": "PASS"
+            }
+        ]
     }
 }

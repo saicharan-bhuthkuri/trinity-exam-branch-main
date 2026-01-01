@@ -3,9 +3,72 @@
         "dob": "2003-05-15",
         "name": "Sample Student CSE",
         "father_name": "Father Name",
+        "gender": "Male",
         "course": "B.Tech",
         "branch": "COMPUTER SCIENCE AND ENGINEERING",
-        "photo": "data/halltickets/images/21X41A0501.jpg",
+        "photo": "data/halltickets/images/CSE/21X41A0501.jpg",
+        "subjects": [
+            {
+                "code": "MA1101",
+                "name": "Linear Algebra"
+            },
+            {
+                "code": "CH1102",
+                "name": "Chemistry"
+            },
+            {
+                "code": "EE1103",
+                "name": "Basic Electrical Engineering"
+            },
+            {
+                "code": "ME1104",
+                "name": "Engineering Workshop"
+            },
+            {
+                "code": "EN1105",
+                "name": "English"
+            }
+        ]
+    },
+    "21X41A0502": {
+        "dob": "2003-06-20",
+        "name": "Jane Smith",
+        "father_name": "John Smith",
+        "gender": "Female",
+        "course": "B.Tech",
+        "branch": "COMPUTER SCIENCE AND ENGINEERING",
+        "photo": "data/halltickets/images/CSE/21X41A0502.jpg",
+        "subjects": [
+            {
+                "code": "MA1101",
+                "name": "Linear Algebra"
+            },
+            {
+                "code": "CH1102",
+                "name": "Chemistry"
+            },
+            {
+                "code": "EE1103",
+                "name": "Basic Electrical Engineering"
+            },
+            {
+                "code": "ME1104",
+                "name": "Engineering Workshop"
+            },
+            {
+                "code": "EN1105",
+                "name": "English"
+            }
+        ]
+    },
+    "21X41A0503": {
+        "dob": "2003-08-10",
+        "name": "Robert Brown",
+        "father_name": "Michael Brown",
+        "gender": "Male",
+        "course": "B.Tech",
+        "branch": "COMPUTER SCIENCE AND ENGINEERING",
+        "photo": "data/halltickets/images/CSE/21X41A0503.jpg",
         "subjects": [
             {
                 "code": "MA1101",

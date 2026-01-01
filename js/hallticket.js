@@ -59,8 +59,16 @@ function initHallTicketPage() {
             const htNo = document.getElementById('hallTicket').value.trim();
             const dob = document.getElementById('dob').value;
 
-            if (!examSeries || !htNo || !dob) {
-                showModal("Missing Details", "Please fill all details to proceed.", "📝");
+            if (!examSeries) {
+                showModal("Missing Details", "Please select an **Examination Series**.", "📝");
+                return;
+            }
+            if (!htNo) {
+                showModal("Missing Details", "Please enter your **Hall Ticket Number**.", "📝");
+                return;
+            }
+            if (!dob) {
+                showModal("Missing Details", "Please select your **Date of Birth**.", "📝");
                 return;
             }
 
@@ -122,9 +130,12 @@ function initViewHallTicketPage() {
     if (document.getElementById('stName')) document.getElementById('stName').textContent = student.name;
     if (document.getElementById('stBranch')) document.getElementById('stBranch').textContent = student.branch;
 
-    // Father Name
+    // Father Name & Gender
     if (document.getElementById('ftName')) {
         document.getElementById('ftName').textContent = student.father_name || "Review in College Records";
+    }
+    if (document.getElementById('stGender')) {
+        document.getElementById('stGender').textContent = student.gender || "Not Specified";
     }
 
     // Photo
