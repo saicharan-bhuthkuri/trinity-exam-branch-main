@@ -1,15 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-
     // Logic for Result Search Page (check_result.html or results.html)
-    if (currentPath === 'check_result.html' || currentPath === 'results.html') {
-        if (document.getElementById('resultForm')) {
-            initSearchPage();
-        }
+    // Check for existence of the result form
+    if (document.getElementById('resultForm')) {
+        initSearchPage();
     }
 
     // Logic for View Result Page (view_result.html)
-    if (currentPath === 'view_result.html') {
+    // Check for elements specific to the view result page
+    if (document.getElementById('studentName') && document.getElementById('marksTableBody')) {
         initViewResultPage();
     }
 });

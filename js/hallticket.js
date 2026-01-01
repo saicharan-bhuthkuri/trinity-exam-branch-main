@@ -1,13 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-
     // Logic for Hall Ticket Page
-    if (currentPath === 'halltickets.html') {
+    // Check for the hall ticket form
+    if (document.getElementById('hallTicketForm')) {
         initHallTicketPage();
     }
 
     // Logic for View Hall Ticket Page
-    if (currentPath === 'view_hallticket.html') {
+    // Check for the PDF viewer element
+    if (document.getElementById('pdfViewer')) {
         initViewHallTicketPage();
     }
 });
@@ -82,7 +82,7 @@ function initHallTicketPage() {
                 showModal("Missing Details", "Please enter the **Security Code**.", "🔒");
                 return;
             }
-            if (captchaInput !== currentCaptcha) {
+            if (captchaInput.toLowerCase() !== currentCaptcha.toLowerCase()) {
                 showModal("Invalid Captcha", "The security code is incorrect. Please try again.", "❌");
                 generateCaptcha(); // Refresh on error
                 document.getElementById('captchaInput').value = '';
