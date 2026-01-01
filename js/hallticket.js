@@ -20,16 +20,26 @@ function initHallTicketPage() {
     const modalTitle = document.getElementById('modalTitle');
     const modalMessage = document.getElementById('modalMessage');
     const modalIcon = document.getElementById('modalIcon');
+    const captchaDisplay = document.getElementById('captchaDisplay');
+    const refreshCaptchaBtn = document.getElementById('refreshCaptcha');
 
-    // Flatpickr initialization
-    if (document.getElementById('dob')) {
-        flatpickr("#dob", {
-            dateFormat: "Y-m-d",
-            altInput: true,
-            altFormat: "d-m-Y",
-            allowInput: true,
-            disableMobile: "true"
-        });
+    // Captcha State
+    let currentCaptcha = '';
+
+    function generateCaptcha() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789abcdefghijklmnopqrstuvwxyz'; // No I, 1, 0, O
+        let result = '';
+        for (let i = 0; i < 6; i++) {
+            result += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        currentCaptcha = result;
+        if (captchaDisplay) captchaDisplay.textContent = result;
+    }
+
+    // Initialize Captcha
+    generateCaptcha();
+    if (refreshCaptchaBtn) {
+        refreshCaptchaBtn.addEventListener('click', generateCaptcha);
     }
 
     // Modal Helper
@@ -56,9 +66,10 @@ function initHallTicketPage() {
         htForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const examSeries = document.getElementById('examSeries').value;
-            const htNo = document.getElementById('hallTicket').value.trim();
-            const dob = document.getElementById('dob').value;
+            const htNo = document.getElementById('hallTicket').value.trim().toUpperCase();
+            const captchaInput = document.getElementById('captchaInput').value.trim(); // Removed toUpperCase to allow mixed case
 
+            // Validation
             if (!examSeries) {
                 showModal("Missing Details", "Please select an **Examination Series**.", "📝");
                 return;
@@ -67,46 +78,82 @@ function initHallTicketPage() {
                 showModal("Missing Details", "Please enter your **Hall Ticket Number**.", "📝");
                 return;
             }
-            if (!dob) {
-                showModal("Missing Details", "Please select your **Date of Birth**.", "📝");
+            if (!captchaInput) {
+                showModal("Missing Details", "Please enter the **Security Code**.", "🔒");
+                return;
+            }
+            if (captchaInput !== currentCaptcha) {
+                showModal("Invalid Captcha", "The security code is incorrect. Please try again.", "❌");
+                generateCaptcha(); // Refresh on error
+                document.getElementById('captchaInput').value = '';
                 return;
             }
 
             const submitBtn = htForm.querySelector('button[type="submit"]');
             const originalText = submitBtn.textContent;
-            submitBtn.textContent = "Processing...";
+            submitBtn.textContent = "Verifying...";
             submitBtn.disabled = true;
 
-            // Fetch student data dynamically based on selected exam series
-            fetch(`data/halltickets/${examSeries}.json`)
-                .then(response => {
-                    if (!response.ok) throw new Error("Network response was not ok");
-                    return response.json();
-                })
-                .then(studentDatabase => {
-                    const student = studentDatabase[htNo];
+            // Map Exam Series to Folder Name (Branch)
+            // BTech1-1_CSE -> CSE
+            let branchFolder = "";
+            let subFolder = "Regular"; // Defaulting to Regular for now as per file structure
 
-                    if (student && student.dob === dob) {
-                        // Success
+            if (examSeries.includes("CSE")) branchFolder = "CSE"; // Covers CSE and CSE(AIML) if logic matches
+            if (examSeries === "BTech1-1_CSE") branchFolder = "CSE";
+            if (examSeries === "BTech1-1_EEE") branchFolder = "EEE";
+            if (examSeries === "BTech1-1_AIML") branchFolder = "AIML"; // Assuming folder AIML exists
+            if (examSeries === "BTech1-1_ECE") branchFolder = "ECE";
+            if (examSeries === "BTech1-1_CSM") branchFolder = "CSE(AIML)"; // Assuming this mapping based on 'CSM' common usage or folder check. 
+            // Wait, I saw 'CSE(AIML)' folder. CSM implies CSE(AI&ML) usually.
+            // Let's refine based on the folders i saw: AIML, CSE, CSE(AIML), ECE, EEE.
+            // And options were: CSE, EEE, AIML, ECE, CSM.
+            // So CSM likely -> CSE(AIML) or AIML. 
+            // Better map strictly:
+            const seriesMap = {
+                "BTech1-1_CSE": "CSE",
+                "BTech1-1_EEE": "EEE",
+                "BTech1-1_AIML": "AIML",
+                "BTech1-1_ECE": "ECE",
+                "BTech1-1_CSM": "CSE(AIML)"
+            };
+            branchFolder = seriesMap[examSeries];
+
+            if (!branchFolder) {
+                showModal("System Error", "Invalid Configuration for this Branch.", "⚠️");
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                return;
+            }
+
+            // Construct PDF Path
+            const pdfPath = `data/halltickets/Btech 1-1/${branchFolder}/${subFolder}/${htNo}.pdf`;
+
+            // Verify if File Exists
+            fetch(pdfPath, { method: 'HEAD' })
+                .then(response => {
+                    if (response.ok) {
+                        // Success - Store Data
                         localStorage.setItem('studentHallTicket', JSON.stringify({
-                            student: student,
                             htNo: htNo,
-                            examSeries: examSeries
+                            examSeries: examSeries,
+                            pdfUrl: pdfPath // Store raw path
                         }));
                         window.location.href = 'view_hallticket.html';
                     } else {
-                        // Failure
-                        showModal("No Record Found", `
+                        showModal("Not Found", `
                             <div style="text-align: center;">
-                                <p>Invalid Hall Ticket Number or Date of Birth.</p>
-                                <p style="font-size: 0.9em; color: #666;">Please check: <strong>${htNo}</strong></p>
+                                <p>Hall Ticket not found for <strong>${htNo}</strong>.</p>
+                                <p style="font-size: 0.9em; color: #666;">Please check the Number and selected Branch.</p>
                             </div>
                         `, "❌");
+                        generateCaptcha();
+                        document.getElementById('captchaInput').value = '';
                     }
                 })
                 .catch(err => {
-                    console.error("Error", err);
-                    showModal("System Error", "Unable to fetch data. Please try again later.", "⚠️");
+                    console.error(err);
+                    showModal("Network Error", "Unable to verify hall ticket. Please try again.", "⚠️");
                 })
                 .finally(() => {
                     submitBtn.textContent = originalText;
@@ -123,66 +170,42 @@ function initViewHallTicketPage() {
         return;
     }
 
-    const { student, htNo, examSeries } = JSON.parse(savedData);
+    const { htNo, pdfUrl } = JSON.parse(savedData);
+    const pdfViewer = document.getElementById('pdfViewer');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const loadingText = document.getElementById('loadingText');
+    const mobileFallback = document.getElementById('mobileFallback');
 
-    // Populate Student Details
-    if (document.getElementById('htNum')) document.getElementById('htNum').textContent = htNo;
-    if (document.getElementById('stName')) document.getElementById('stName').textContent = student.name;
-    if (document.getElementById('stBranch')) document.getElementById('stBranch').textContent = student.branch;
+    if (pdfUrl) {
+        // Set Embed Source with View Parameters to remove extra space
+        // #view=FitH forces the PDF to fit the width of the container
+        // #toolbar=0 hides the toolbar (optional, keeps it clean) -> keeping toolbar for printing
+        if (pdfViewer) {
+            pdfViewer.src = `${pdfUrl}#view=FitH`;
+            pdfViewer.onload = () => {
+                loadingText.style.display = 'none';
+                pdfViewer.style.display = 'block';
+            };
+            // Fallback for immediate display change
+            setTimeout(() => {
+                loadingText.style.display = 'none';
+                pdfViewer.style.display = 'block';
+            }, 500);
+        }
 
-    // Father Name & Gender
-    if (document.getElementById('ftName')) {
-        document.getElementById('ftName').textContent = student.father_name || "Review in College Records";
-    }
-    if (document.getElementById('stGender')) {
-        document.getElementById('stGender').textContent = student.gender || "Not Specified";
-    }
+        // Set Download Link
+        if (downloadBtn) {
+            downloadBtn.href = pdfUrl;
+            downloadBtn.setAttribute('download', `${htNo}_HallTicket.pdf`);
+        }
 
-    // Photo
-    if (document.getElementById('studentPhotoContainer')) {
-        const photoUrl = student.photo || "images/logo.jpg";
-        document.getElementById('studentPhotoContainer').innerHTML = `<img src="${photoUrl}" alt="Student Photo" style="width:100%; height:100%; object-fit:cover;">`;
-    }
+        // Show mobile fallback message
+        if (window.innerWidth < 768 && mobileFallback) {
+            mobileFallback.style.display = 'block';
+        }
 
-    // Set Exam Series Name
-    const examSeriesMap = {
-        "BTech1-1_CSE": "B.Tech I Year I Semester (CSE) Regular Examinations DEC-2025",
-        "BTech1-1_EEE": "B.Tech I Year I Semester (EEE) Regular Examinations DEC-2025",
-        "BTech1-1_AIML": "B.Tech I Year I Semester (AIML) Regular Examinations DEC-2025",
-        "BTech1-1_ECE": "B.Tech I Year I Semester (ECE) Regular Examinations DEC-2025",
-        "BTech1-1_CSM": "B.Tech I Year I Semester (CSM) Regular Examinations DEC-2025"
-    };
-    if (document.getElementById('examSeriesName')) {
-        document.getElementById('examSeriesName').textContent = examSeriesMap[examSeries] || examSeries;
-    }
-
-    // Generate Timetable based on Subjects
-    // We will just mock dates starting from next week for each subject
-    const tableBody = document.getElementById('timetableBody');
-    if (tableBody && student.subjects) {
-        tableBody.innerHTML = '';
-
-        let startDate = new Date();
-        startDate.setDate(startDate.getDate() + 7); // Start 7 days from now
-
-        student.subjects.forEach((sub, index) => {
-            // Skip next Sunday
-            if (startDate.getDay() === 0) startDate.setDate(startDate.getDate() + 1);
-
-            const row = document.createElement('tr');
-            const examDate = startDate.toISOString().split('T')[0];
-            const examTime = "10:00 AM to 01:00 PM";
-
-            row.innerHTML = `
-                <td>${examDate}</td>
-                <td>${examTime}</td>
-                <td>${sub.code}</td>
-                <td>${sub.name}</td>
-            `;
-            tableBody.appendChild(row);
-
-            // Next exam after 2 days
-            startDate.setDate(startDate.getDate() + 2);
-        });
+    } else {
+        alert("Error loading Hall Ticket file.");
+        window.location.href = 'halltickets.html';
     }
 }

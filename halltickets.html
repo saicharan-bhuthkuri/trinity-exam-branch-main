@@ -47,31 +47,63 @@
             </div>
 
             <div class="result-form-container">
-                <form id="hallTicketForm" class="form-group">
-                    <label for="examSeries">Examination Series</label>
-                    <select id="examSeries" required
-                        style="width: 100%; padding: 12px; border: 1px solid #dfe6e9; border-radius: 5px; margin-bottom: 20px; font-size: 1rem;">
-                        <option value="" disabled selected>Select Examination</option>
-                        <option value="BTech1-1_CSE">BTECH I-I (CSE)</option>
-                        <option value="BTech1-1_EEE">BTECH I-I (EEE)</option>
-                        <option value="BTech1-1_AIML">BTECH I-I (AIML)</option>
-                        <option value="BTech1-1_ECE">BTECH I-I (ECE)</option>
-                        <option value="BTech1-1_CSM">BTECH I-I (CSM)</option>
-                    </select>
+                <form id="hallTicketForm" class="form-group" style="margin-bottom: 0;">
+                    <div style="margin-bottom: 25px;">
+                        <label for="examSeries"
+                            style="font-weight: 600; color: #2d3436; margin-bottom: 8px; display: block;">Examination
+                            Series</label>
+                        <div style="position: relative;">
+                            <select id="examSeries" required
+                                style="width: 100%; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 1rem; color: #2d3436; appearance: none; background: #fff; transition: border-color 0.3s ease; cursor: pointer;">
+                                <option value="" disabled selected>Select Examination</option>
+                                <option value="BTech1-1_CSE">BTECH I-I (CSE) - Dec 2025</option>
+                                <option value="BTech1-1_EEE">BTECH I-I (EEE) - Dec 2025</option>
+                                <option value="BTech1-1_AIML">BTECH I-I (AIML) - Dec 2025</option>
+                                <option value="BTech1-1_ECE">BTECH I-I (ECE) - Dec 2025</option>
+                                <option value="BTech1-1_CSM">BTECH I-I (CSM) - Dec 2025</option>
+                            </select>
+                            <span
+                                style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #00b894;">▼</span>
+                        </div>
+                    </div>
 
-                    <label for="hallTicket">Hall Ticket Number</label>
-                    <input type="text" id="hallTicket" placeholder="e.g. 21X41A0501" required pattern="[A-Za-z0-9]+"
-                        title="Alpha-numeric characters only" style="margin-bottom: 20px;">
+                    <div style="margin-bottom: 25px;">
+                        <label for="hallTicket"
+                            style="font-weight: 600; color: #2d3436; margin-bottom: 8px; display: block;">Hall Ticket
+                            Number</label>
+                        <input type="text" id="hallTicket" placeholder="e.g. 25UD1A0501" required pattern="[A-Za-z0-9]+"
+                            title="Alpha-numeric characters only"
+                            style="width: 100%; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 1rem; transition: border-color 0.3s ease;">
+                    </div>
 
-                    <label for="dob">Date of Birth</label>
-                    <input type="date" id="dob" required style="margin-bottom: 20px;">
+                    <div style="margin-bottom: 25px;">
+                        <label for="captchaInput"
+                            style="font-weight: 600; color: #2d3436; margin-bottom: 8px; display: block;">Security
+                            Check</label>
+                        <div class="captcha-container"
+                            style="display: flex; gap: 12px; margin-bottom: 12px; align-items: stretch;">
+                            <div id="captchaDisplay"
+                                style="width: 200px; background: linear-gradient(135deg, #00b894 0%, #00d2a0 100%); color: #fff; padding: 12px; font-family: 'Courier New', monospace; font-size: 1.4rem; letter-spacing: 6px; border-radius: 10px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 2px 5px rgba(0,0,0,0.1); user-select: none;">
+                                ABCD</div>
+                            <button type="button" id="refreshCaptcha"
+                                style="width: 50px; background: #fff; border: 2px solid #e0e0e0; border-radius: 10px; cursor: pointer; font-size: 1.2rem; color: #00b894; transition: all 0.3s ease;"
+                                title="Refresh Code">↻</button>
+                        </div>
+                        <input type="text" id="captchaInput" placeholder="Enter security code" required
+                            style="width: 100%; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 1rem;">
+                    </div>
 
-                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Download Hall
-                        Ticket</button>
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; padding: 16px; border-radius: 30px; font-size: 1.1rem; font-weight: 600; margin-top: 10px; box-shadow: 0 10px 20px rgba(0, 184, 148, 0.2);">
+                        Download Hall Ticket
+                    </button>
 
-                    <p style="margin-top: 15px; font-size: 0.9em; color: #666; text-align: center;">* Demo: Use
-                        <strong>21X41A0501</strong> & <strong>15-05-2003</strong>
-                    </p>
+                    <div
+                        style="margin-top: 25px; background: rgba(0, 184, 148, 0.08); padding: 15px; border-radius: 12px; text-align: center;">
+                        <p style="font-size: 0.9em; color: #2d3436; margin-bottom: 5px; font-weight: 600;">Demo
+                            Credentials</p>
+                        <p style="font-size: 0.85em; color: #636e72;">Use <strong>25UD1A0501</strong> for CSE</p>
+                    </div>
                 </form>
             </div>
         </section>
