@@ -17,6 +17,10 @@ body {
     min-height: 100vh;
 }
 
+.no-scroll {
+    overflow: hidden;
+}
+
 /* Notification Bar */
 .news-ticker {
     background-color: #00b894;
@@ -760,6 +764,9 @@ footer {
         transition: 0.3s;
         box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
         padding: 40px 0;
+        height: calc(100vh - 79px);
+        overflow-y: auto;
+        padding-bottom: 50px;
     }
 
     .nav-links.active {
