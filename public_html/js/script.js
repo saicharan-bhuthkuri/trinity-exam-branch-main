@@ -39,7 +39,6 @@ document.addEventListener('DOMContentLoaded', () => {
         hamburger.addEventListener('click', () => {
             navLinks.classList.toggle('active');
             hamburger.classList.toggle('active');
-            document.body.classList.toggle('no-scroll');
         });
 
         navItems.forEach(link => {
@@ -47,7 +46,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (window.innerWidth <= 968) {
                     navLinks.classList.remove('active');
                     hamburger.classList.remove('active');
-                    document.body.classList.remove('no-scroll');
                 }
             });
         });
